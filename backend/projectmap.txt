@@ -1,0 +1,32 @@
+project_root/
+├── app/
+│   ├── __init__.py
+│   ├── main.py                  # FastAPI app initialization
+│   ├── config.py                # Configuration settings
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── routes/
+│   │   │   ├── __init__.py
+│   │   │   ├── audio.py         # Audio processing endpoints
+│   │   │   ├── tasks.py         # Task management endpoints
+│   │   │   ├── projects.py      # Project management endpoints
+│   │   │   └── summarize.py     # Meeting summarization endpoints
+│   │   └── models/
+│   │       ├── __init__.py
+│   │       └── schemas.py       # Pydantic models
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── audio_processor.py   # Audio processing logic
+│   │   ├── ai_service.py        # AI model interaction (Gemini)
+│   │   ├── storage.py           # CSV file handling
+│   │   └── summarizer.py        # T5 model summarization logic
+│   └── utils/
+│       ├── __init__.py
+│       └── helpers.py           # Utility functions
+├── data/                        # Directory for CSV storage
+├── models/                      # Directory for ML models
+│   └── flan-t5-base/            # T5 model files
+├── logs/                        # Directory for log files
+├── .env                         # Environment variables
+├── requirements.txt             # Dependencies
+└── run.py                       # Entry point

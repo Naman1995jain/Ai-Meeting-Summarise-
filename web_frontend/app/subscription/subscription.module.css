@@ -1,0 +1,608 @@
+
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  /* dark base background; yellow glow is provided by ::before */
+  background: linear-gradient(180deg, #000000 0%, #0f0f0f 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  box-shadow: 
+    inset 0 150px 250px rgba(246,185,59,0.06),
+    inset 0 -180px 280px rgba(0, 0, 0, 0.75),
+    inset 100px 0 200px rgba(246,185,59,0.03),
+    inset -100px 0 200px rgba(246,185,59,0.03);
+  color:#fff;
+  padding:48px 24px;
+  box-sizing:border-box;
+  /* hide decorative overflow (large glow) so it doesn't create horizontal scroll */
+  overflow: hidden;
+}
+
+/* Back button for mobile */
+.backBtn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease;
+}
+
+.backBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+  .backBtn {
+    display: flex;
+  }
+}
+
+
+.inner{
+  width:100%;
+  max-width:1100px;
+  display:flex;
+  gap:40px;
+  align-items:flex-start;
+}
+
+.header{
+  flex:1 1 480px;
+  padding-top:60px; /* push header down to match screenshot spacing */
+}
+  
+.header h1{
+  font-size:44px;
+  margin:0 0 18px 0;
+  line-height:1.05;
+  font-weight:700;
+}
+
+.header h1 span{
+  display:block;
+  margin-top:0px;
+}
+
+.features{
+  list-style:none;
+  padding:0;
+  margin:18px 0 0 0;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.features li{
+  margin:0;
+  padding:0;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.starIcon{
+  display:block;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  margin-top:4px; /* vertically align with text */
+}
+
+.pricingSection{
+  flex:1 1 480px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  /* reduce top padding so pricing/cards align with the header/features on wide screens */
+  padding-top:56px;
+}
+
+.pricingCards{
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+
+.card{
+  position:relative;
+  padding:20px 26px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  min-width:220px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 14px 40px rgba(4,4,4,0.65), inset 0 4px 10px rgba(0,0,0,0.35);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  cursor: pointer;
+}
+
+.selected{
+  border:2px solid rgba(246,185,59,0.95);
+  box-shadow: 0 18px 60px rgba(246,185,59,0.14), 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.cardTitle{
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.price{
+  font-size:18px;
+  color:#fff;
+}
+
+.muted{
+  color:rgba(255,255,255,0.45);
+  margin-left:8px;
+  font-weight:400;
+}
+
+.badge{
+  position:absolute;
+  right:10px;
+  top:10px;
+  background:#c94d4d;
+  color:#fff;
+  padding:6px 10px;
+  border-radius:12px;
+  font-size:12px;
+}
+
+.ctaRow{
+  margin-top:20px;
+}
+
+.upgradeBtn{
+  background:linear-gradient(90deg,var(--gold) 0%, #e6a93a 100%);
+  color:#111;
+  padding:15px 28px;
+  border-radius:28px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(246,185,59,0.16), 0 2px 6px rgba(0,0,0,0.45);
+  position:relative;
+  overflow:visible;
+}
+
+.upgradeBtn:active{transform:translateY(1px)}
+
+/* purple accent removed */
+
+.upgradeBtn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.6), inset 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.footerLinks{
+  margin-top:8px;
+  display:flex;
+  gap:18px;
+  font-size:14px;
+  color:rgba(255,255,255,0.75);
+}
+
+.footerLinks a{
+  color:rgba(255,255,255,0.75);
+  text-decoration:underline;
+}
+
+.restoreRow{
+  display: none;
+}
+
+.restoreLink{
+  color:rgba(255,255,255,0.75);
+  text-decoration:underline;
+  font-size:14px;
+}
+
+@media (max-width:880px){
+  .inner{flex-direction:column;align-items:stretch}
+  .pricingCards{flex-direction:column}
+  .header h1{font-size:32px}
+  /* disable fixed background on smaller screens to avoid jank and large paint costs */
+  .container{background-attachment:scroll;padding:36px 20px}
+  .inner{gap:20px}
+}
+
+/* Ensure fixed top-bar doesn't overlap subscription content on small screens */
+@media (max-width:640px){
+  .container{padding-top:96px}
+}
+
+/* Mobile-specific adjustments for narrow devices */
+@media (max-width:480px){
+  .container{
+    padding-top: max(100px, calc(env(safe-area-inset-top, 0px) + 100px));
+    padding-left: max(20px, calc(env(safe-area-inset-left, 0px) + 20px));
+    padding-right: max(20px, calc(env(safe-area-inset-right, 0px) + 20px));
+    padding-bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 40px));
+    background-attachment: scroll;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  
+  .inner{
+    flex-direction: column;
+    gap: 0px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .header{
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+
+  .header h1{
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+
+  .header h1 span{
+    display: block;
+  }
+
+  .features{
+    gap: 16px;
+    font-size: 17px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .features li{
+    gap: 12px;
+  }
+
+  .starIcon{
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 4px;
+  }
+
+  .pricingSection{
+    /* Natural flow - NOT fixed */
+    position: relative;
+    width: 100%;
+    padding: 0;
+    /* lift pricing slightly upward to reduce gap under features */
+    margin-top: -180px;
+  }
+
+  .pricingCards{
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .card{
+    width: 100% !important;
+    min-width: 0;
+    padding: 20px 24px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+
+  .selected{
+    border: 3px solid rgba(246,185,59,1);
+    background: linear-gradient(180deg, rgba(246,185,59,0.08), rgba(246,185,59,0.03));
+  }
+
+  .badge{
+    right: 16px;
+    top: 16px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+  }
+
+  .cardTitle{
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .price{
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .muted{
+    font-size: 15px;
+    text-decoration: line-through;
+  }
+
+  .ctaRow{
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .upgradeBtn{
+    width: 100%;
+    height: 64px;
+    padding: 0 32px;
+    border-radius: 40px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .restoreRow{
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .restoreLink{
+    font-size: 17px;
+    color: rgba(255,255,255,0.95);
+    text-decoration: none;
+  }
+
+  .footerLinks{
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    margin-top: 24px;
+    padding: 0;
+  }
+  
+  .footerLinks a{
+    color: rgba(255,255,255,0.75);
+    text-decoration: underline;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .container{
+    padding-top: max(90px, calc(env(safe-area-inset-top, 0px) + 90px));
+    padding-bottom: max(32px, calc(env(safe-area-inset-bottom, 0px) + 32px));
+  }
+
+  .inner{
+    gap: 0px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  
+  .features{
+    font-size: 15px;
+    gap: 14px;
+  }
+
+  .starIcon{
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+  
+  .card {
+    padding: 18px 20px;
+  }
+  
+  .cardTitle{
+    font-size: 18px;
+  }
+  
+  .price{
+    font-size: 20px;
+  }
+
+  .muted{
+    font-size: 14px;
+  }
+  
+  .upgradeBtn {
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .restoreLink{
+    font-size: 16px;
+  }
+
+  .footerLinks{
+    gap: 32px;
+    font-size: 13px;
+  }
+}
+
+/* Medium phones (iPhone 12, 13, 14 Pro, etc.) */
+@media (min-width: 361px) and (max-width: 430px) {
+  .container{
+    padding-bottom: max(36px, calc(env(safe-area-inset-bottom, 0px) + 36px));
+  }
+
+  .header h1 {
+    font-size: clamp(40px, 9.5vw, 46px);
+  }
+  
+  .features{
+    font-size: 17px;
+  }
+}
+
+/* Larger phones (iPhone Pro Max, Plus models) */
+@media (min-width: 431px) and (max-width: 480px) {
+  .container{
+    padding-bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 40px));
+  }
+
+  .header h1 {
+    font-size: 48px;
+  }
+  
+  .features{
+    font-size: 18px;
+  }
+  
+  .card{
+    padding: 22px 26px;
+  }
+
+  .cardTitle{
+    font-size: 22px;
+  }
+
+  .price{
+    font-size: 24px;
+  }
+  
+  .upgradeBtn{
+    height: 68px;
+    font-size: 21px;
+  }
+
+  .restoreLink{
+    font-size: 18px;
+  }
+}
+
+/* Large yellow circular glow */
+.container::before{
+  content: "";
+  position: absolute;
+  /* enlarged yellow glow circle */
+  width: 1800px;
+  height: 1800px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -1000px;
+  border-radius: 90%;
+  /* layered radial gradients for depth */
+  background:
+    radial-gradient(circle at 48% 44%, rgba(246,185,59,0.98) 0%, rgba(246,185,59,0.94) 14%, rgba(246,185,59,0.64) 34%, rgba(246,185,59,0.28) 58%, rgba(246,185,59,0.0) 80%),
+    radial-gradient(circle at 52% 48%, rgba(246,150,30,0.28) 0%, rgba(246,150,30,0.14) 28%, transparent 60%);
+  filter: blur(72px) saturate(140%);
+  opacity: 0.98;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Reduce decorative glow on narrower viewports to avoid overflow and heavy paint */
+@media (max-width: 1200px) {
+  .container::before{
+    width: 1400px;
+    height: 1400px;
+    top: -820px;
+    filter: blur(56px) saturate(120%);
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 880px) {
+  .container::before{
+    width: 1100px;
+    height: 1100px;
+    top: -680px;
+    filter: blur(44px) saturate(110%);
+    opacity: 0.9;
+  }
+}
+
+/* soft dark vignette near the bottom to match the screenshot's shadow */
+.container::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -120px;
+  height: 420px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.85) 100%);
+  pointer-events: none;
+}
+
+/* Loader styles shown while checking subscription */
+.loaderWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  gap: 12px;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 6px solid rgba(255,255,255,0.12);
+  border-top-color: rgba(246,185,59,0.95);
+  animation: spin 1s linear infinite;
+  box-shadow: 0 6px 18px rgba(246,185,59,0.12);
+}
+
+.loaderText {
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Full-width absolute container to center loader in viewport */
+.loaderContainer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+

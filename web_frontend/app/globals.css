@@ -1,0 +1,2410 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --font-sans: var(--font-roboto);
+  --font-serif: var(--font-roboto-serif);
+  --font-mono: var(--font-geist-mono);
+  /* Shared theme variables used by subscription page */
+  --gold: #f6b93b;
+  --dark: #0b0b0b;
+  --muted: #bdbdbd;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Prevent Safari on iOS from auto-scaling text and avoid unexpected zoom behavior */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Prevent accidental horizontal scroll caused by large decorative pseudo-elements */
+html, body {
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------ */
+/* LOGIN PAGE HERO BACKGROUND — PERFECT MATCH */
+/* ------------------------------------------ */
+
+.login-hero {
+  /* allow the hero background to cover at least the viewport but permit
+     the page to grow taller so content below the fold is visible. Using
+     min-height prevents a hard 100vh cap which caused the rest of the
+     content to render on a plain (black) body background. */
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  background: 
+    /* single centered top blue glow */
+    radial-gradient(circle at 50% -20%, rgba(6,49,142,0.95) 0%, rgba(6,49,142,0.7) 15%, rgba(6,49,142,0.35) 45%, rgba(6,49,142,0.05) 65%, transparent 80%),
+    linear-gradient(165deg, 
+      rgba(10, 12, 20, 1) 0%, 
+      rgba(15, 10, 25, 1) 25%,
+      rgba(20, 15, 30, 1) 45%,
+      rgba(12, 8, 18, 1) 70%,
+      rgba(5, 5, 8, 1) 100%
+    );
+
+  /* keep blend simple: allow the top glow to screen over the base gradient */
+  background-blend-mode: screen, normal;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  /* Prevent oversized decorative pseudo-elements from expanding the document
+     bounds and creating an unwanted vertical scrollbar. Clipping here keeps
+     the glow visible inside the hero but stops it from increasing page height. */
+  overflow: hidden;
+
+  box-shadow: 
+    inset 0 150px 250px rgba(30, 60, 160, 0.14),
+    inset 0 -180px 280px rgba(0, 0, 0, 0.75),
+    inset 100px 0 200px rgba(20, 30, 80, 0.12),
+    inset -100px 0 200px rgba(15, 15, 30, 0.12);
+}
+/* Mobile and small-tablet adjustments: remove asymmetrical left-offset,
+   use small symmetric gutters and allow content to span most of the viewport.
+   This keeps desktop layouts unchanged while improving readability and
+   removing extra left/right space on phones. */
+@media (max-width: 640px) {
+  .login-hero .max-w-3xl,
+  .login-hero .site-inner,
+  .login-hero .max-w-3xl.mx-auto {
+    max-width: none !important;
+    /* span the entire viewport on small screens (edge-to-edge) */
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+  }
+
+  .login-hero .max-w-3xl .prose-mobile:not(.privacy-text),
+  .login-hero .site-inner .prose-mobile:not(.privacy-text) {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    /* remove horizontal margins so copy sits flush with container */
+    margin: 0 !important;
+    text-align: left;
+  }
+
+  /* Remove extra padding for utility classes on very small screens */
+  .login-hero [class*="px-6"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Ensure the outermost wrapper is flush with viewport edges */
+  .login-hero > [class*="w-full"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Reduce excessive vertical spacing inside the hero on mobile.
+     The page markup uses nested wrappers that add large `pt-*` utilities
+     (eg. pt-20, pt-28). Override those so content sits directly below
+     the fixed mobile header without large gaps. */
+  /* Outer wrapper (was `py-20 pt-20`) — leave a small offset for header */
+  .login-hero > .w-full.flex-1 {
+    padding-top: 28px !important; /* reduced offset so header and content are closer on mobile */
+    padding-bottom: 0 !important;
+  }
+
+  /* Inner wrapper (was `px-6 py-12 pt-28`) — remove extra top padding */
+  .login-hero .site-inner > .w-full.flex-1 {
+    padding-top: 8px !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Max width container had extra translate / spacing on desktop — reset on mobile */
+  .login-hero .max-w-3xl,
+  .login-hero .max-w-3xl.mx-auto {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* Large blue circular glow at top of hero */
+.login-hero::before {
+  content: "";
+  position: absolute;
+  width: 1392px;
+  height: 1392px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -904px;
+  border-radius: 90%;
+  /* base color and soft radial fade to transparent */
+  background: radial-gradient(circle at 50% 45%, rgba(6,49,142,0.95) 0%, rgba(6,49,142,0.85) 20%, rgba(6,49,142,0.45) 40%, rgba(6,49,142,0.15) 60%, rgba(6,49,142,0.0) 75%);
+  filter: blur(28px) saturate(120%);
+  opacity: 0.95;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 640px) {
+  .login-hero {
+    background-attachment: scroll;
+    padding: 2rem;
+  }
+}
+
+/* ------------------------------------------ */
+/* LOGIN PANEL & INPUTS                       */
+/* ------------------------------------------ */
+
+.login-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f1f1f1;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border-radius: 14px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.login-input:focus {
+  border-color: rgba(90, 140, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.login-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ------------------------------------------ */
+/* BUTTON                                     */
+/* ------------------------------------------ */
+
+.btn-primary {
+  background: linear-gradient(180deg, #5f8bff 0%, #3b6bff 100%);
+  color: white;
+  border-radius: 9999px;
+  font-weight: 600;
+  height: 56px;
+  width: 100%;
+  box-shadow: 0 18px 40px rgba(59, 107, 255, 0.25),
+              -8px 6px 24px rgba(40, 90, 200, 0.08) inset;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 50px rgba(59, 107, 255, 0.3),
+              -8px 6px 28px rgba(40, 90, 200, 0.12) inset;
+}
+
+@media (max-width: 640px) {
+  .login-hero {
+    background-attachment: scroll;
+    padding: 2rem;
+  }
+  .btn-primary {
+    height: 48px;
+  }
+}
+
+/* Mobile-only (phones / small tablets) - delete account page tweaks
+   These overrides are intentionally scoped to small viewports so the
+   desktop/web layout remains unchanged. They target the utility and
+   page-specific classes used by `app/delete-account/page.tsx`. */
+@media (max-width: 768px) {
+  .delete-account-container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .delete-account-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .delete-account-title {
+    font-size: 22px;
+    line-height: 1.05;
+    font-weight: 700;
+    text-align: center;
+    margin: 2px 0 6px 0;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+  }
+
+  .delete-account-warning-text {
+    color: rgba(255,255,255,0.92);
+    font-size: 15px;
+    margin: 0 0 8px 0;
+    text-align: left;
+  }
+
+  .delete-account-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: rgba(255,255,255,0.92);
+  }
+
+  /* Radio options - larger tappable area and custom appearance */
+  .delete-account-reasons .delete-account-reason-option {
+    align-items: center;
+    gap: 12px;
+    padding: 10px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  /* Custom radio visuals for mobile (keeps desktop native look) */
+  .delete-account-radio {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.18);
+    background: transparent;
+    display: inline-block;
+    position: relative;
+    flex: 0 0 22px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+
+  .delete-account-radio:focus {
+    outline: none;
+    box-shadow: 0 0 0 6px rgba(59,130,246,0.08);
+  }
+
+  .delete-account-radio:checked {
+    border-color: rgba(255,255,255,0.95);
+    background: radial-gradient(circle at center, white 0%, white 45%, transparent 46%);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5), 0 0 12px rgba(59,130,246,0.12) inset;
+  }
+
+  .delete-account-reason-text {
+    color: #fff;
+    font-size: 15px;
+  }
+
+  /* Large rounded input that visually matches the mock (makes the text input look like a textarea) */
+  .delete-account-textarea {
+    min-height: 86px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.94);
+    font-size: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.6) inset;
+    width: 100%;
+    resize: none;
+  }
+
+  .delete-account-textarea::placeholder {
+    color: rgba(255,255,255,0.26);
+  }
+
+  .delete-account-error {
+    color: #ffdddd;
+    background: rgba(255,40,40,0.04);
+    border: 1px solid rgba(255,40,40,0.12);
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  /* Primary delete button - large, pill-shaped with warm red gradient and subtle blue rim glow */
+  .delete-account-actions .delete-account-btn {
+    background: linear-gradient(180deg, #ff6b67 0%, #e0433f 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 18px;
+    border-radius: 9999px;
+    width: 100%;
+    box-shadow: 0 18px 40px rgba(224,52,63,0.26), -8px 6px 24px rgba(59,130,246,0.08) inset;
+    position: relative;
+  }
+
+  /* subtle left-blue rim highlight (emulates mock's neon rim) */
+  .delete-account-actions .delete-account-btn::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: -6px;
+    width: 90%;
+    height: 8px;
+    border-radius: 9999px;
+    filter: blur(10px);
+    background: linear-gradient(90deg, rgba(59,130,246,0.18), rgba(99,102,241,0.06));
+    z-index: -1;
+  }
+
+  .delete-account-actions .delete-account-btn:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+  }
+
+  /* Reduce margins so the large button sits near bottom of viewport on mobile */
+  .delete-account-actions { margin-top: 14px; }
+}
+
+/* Remove the decorative underline on small screens so the header looks like the mobile mock */
+@media (max-width: 768px) {
+  .delete-account-title {
+    padding-bottom: 0 !important;
+  }
+  .delete-account-title::after {
+    display: none !important;
+  }
+  /* Make the title centered when placed inside the top-bar */
+  .top-bar__center .delete-account-title,
+  .top-bar__inner .delete-account-title {
+    text-align: center !important;
+    font-size: 18px !important;
+    margin: 0 !important;
+    letter-spacing: 0.2px !important;
+  }
+}
+
+/* Top pill header */
+.top-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 20px;
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+  /* Make the top-bar render above overlays (processing overlay uses z-index:9999) */
+  z-index: 10001;
+}
+.top-bar__inner {
+  position: relative; /* allow absolutely positioned centered logo */
+  width: min(1150px, calc(100% - 48px));
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 28px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* Reusable centered inner container matching the top pill width
+   Use this on pages to align content horizontally with the top-bar__inner */
+.site-inner {
+  width: min(1150px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.top-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.top-bar__logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.top-bar__logo--center {
+  width: 36px;
+  height: 36px;
+}
+
+/* Centered logo container — hidden by default (use slide-in to show)
+   It's absolutely centered in the pill header so it visually sits in the middle. */
+.top-bar__center {
+  /* center the logo inside the pill header and show it by default
+     (was hidden by default; make visible so the navbar displays with the
+     logo centered as in the provided screenshot) */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateY(0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* don't block clicks on other elements */
+  opacity: 1;
+}
+.top-bar__center.slide-in {
+  transform: translate(-50%, -50%) translateY(0);
+  opacity: 1;
+  transition: transform 420ms cubic-bezier(.22,.9,.35,1), opacity 280ms ease;
+}
+.top-bar__center.slide-out {
+  transform: translate(-50%, -50%) translateY(-14px);
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(.22,.9,.35,1), opacity 220ms ease;
+}
+
+/* Processing header modifier: keep the top pill visible but hide left/right controls
+   and make the centered logo visible in the pill. This preserves the same
+   header DOM for SSR and only toggles visual state on the client. */
+.top-bar--processing {
+  /* keep same positioning, but disable pointer events so the UI beneath handles input while processing overlay shows */
+  pointer-events: none;
+}
+.top-bar--processing .top-bar__left,
+.top-bar--processing .top-bar__right {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0);
+  transition: visibility 120ms linear, opacity 200ms ease;
+}
+.top-bar--processing .top-bar__center {
+  /* ensure center logo is visible in the pill */
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+/* Back button on left when viewing task detail */
+.top-bar__back-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #fff;
+}
+.top-bar__menu-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+/* Close button for special pages (feedback, subscription, privacy, terms) */
+.top-bar__close-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* Animate close button entrance */
+.top-bar__close-btn.animate-to-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  animation: morphToClose 0.4s ease-out forwards;
+}
+
+@keyframes morphToClose {
+  0% {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  60% {
+    transform: rotate(5deg) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.top-bar__close-btn:hover {
+  background: rgba(255,255,255,0.06);
+  transform: scale(1.05);
+}
+
+
+/* Dropdown panel */
+.top-dropdown {
+  position: absolute;
+  right: 1px;
+  margin-top: 20px;
+  width: 220px;
+  background: rgba(40, 60, 120, 0.45);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 14px 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 
+              inset 0 1px 0 rgba(255,255,255,0.1),
+              inset 0 -1px 0 rgba(255,255,255,0.05);
+}
+.top-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  color: rgba(240,240,240,0.9);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.top-dropdown a:hover { background: rgba(255,255,255,0.02); }
+.top-dropdown .muted { color: rgba(200,200,200,0.7); font-size: 13px; }
+.top-dropdown .danger { color: #ff6b6b; }
+/* Highlighted desktop menu item (Subscription) */
+.top-dropdown a.highlight {
+  color: #f6b93b;
+  font-weight: 600;
+}
+
+/* close button removed from navbar */
+
+/* MOBILE: simplify top-bar — remove glass/grass effect and show only logo + menu button */
+@media (max-width: 768px) {
+  .top-bar {
+    top: 12px;
+    /* keep centered but allow inner to shrink */
+    justify-content: center;
+  }
+
+  /* Hide navbar on specific pages in mobile view */
+  .top-bar--hide-mobile {
+    display: none !important;
+  }
+
+  /* remove translucent glass, blur and heavy shadow on mobile so the "grass"/glass
+     effect is gone but preserved for larger viewports */
+  .top-bar__inner {
+    width: auto; /* shrink to fit contents */
+    padding: 4px 8px;
+    background: transparent; /* no pill background on mobile */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 9999px;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* hide the centered logo used for desktop/task pages — only left logo should show */
+  .top-bar__center {
+    display: none !important;
+  }
+
+  /* keep left logo compact */
+  .top-bar__left {
+    gap: 6px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .top-bar__logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Make the logo clickable while preserving image sizing and removing default button styles */
+  .top-bar__logo-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .top-bar__logo-btn:focus {
+    outline: 2px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+  }
+
+  .top-bar__logo-btn--center {
+    /* keep center logo behavior identical but ensure it doesn't shift layout */
+    display: inline-flex;
+  }
+
+  /* keep menu button visible and small */
+  /* keep a small circular button on mobile (restore circle around three-dots)
+     but avoid applying any backdrop/glass effect to the overall pill */
+  .top-bar__menu-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin-left: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.02); /* subtle circle */
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 9999px;
+    color: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Hide any extra spacing from dropdown (desktop-only) */
+  .top-dropdown { display: none; }
+}
+
+
+/* ------------------------------------------ */
+/* FEEDBACK PAGE STYLES                       */
+/* ------------------------------------------ */
+
+.feedback-page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  
+  /* Same background as privacy policy page (login-hero) */
+  background: 
+    radial-gradient(circle at 50% -20%, rgba(6,49,142,0.95) 0%, rgba(6,49,142,0.7) 15%, rgba(6,49,142,0.35) 45%, rgba(6,49,142,0.05) 65%, transparent 80%),
+    linear-gradient(165deg, 
+      rgba(10, 12, 20, 1) 0%, 
+      rgba(15, 10, 25, 1) 25%,
+      rgba(20, 15, 30, 1) 45%,
+      rgba(12, 8, 18, 1) 70%,
+      rgba(5, 5, 8, 1) 100%
+    );
+  padding: 0;
+  overflow: hidden; /* keep decorative pseudo-element from increasing document bounds */
+}
+
+/* Large blue circular glow to match `.login-hero::before` exactly */
+.feedback-page-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 1392px;
+  height: 1392px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -904px;
+  border-radius: 90%;
+  background: radial-gradient(circle at 50% 45%, rgba(6,49,142,0.95) 0%, rgba(6,49,142,0.85) 20%, rgba(6,49,142,0.45) 40%, rgba(6,49,142,0.15) 60%, rgba(6,49,142,0.0) 75%);
+  filter: blur(28px) saturate(120%);
+  opacity: 0.95;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.feedback-page-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+.feedback-back-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.feedback-back-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Back button for privacy policy and terms pages (mobile only) */
+.page-back-btn {
+  /* position inside the nearby title container so it scrolls with the page */
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease;
+  pointer-events: auto;
+}
+
+.page-back-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+  .page-back-btn {
+    display: flex;
+  }
+}
+
+.feedback-page-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.feedback-page-content {
+  padding: 20px 24px;
+}
+
+.feedback-form-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.feedback-panel {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.feedback-textarea {
+  width: 100%;
+  min-height: 260px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));
+  border: 1px solid rgba(255,255,255,0.06);
+  color: rgba(245,245,245,0.95);
+  padding: 20px;
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  box-shadow: inset 0 8px 30px rgba(6,49,142,0.04);
+  /* iOS Safari zooms into inputs smaller than 16px — keep at least 16px to prevent auto-zoom */
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: inherit;
+}
+.feedback-textarea::placeholder { color: rgba(255,255,255,0.3); }
+.feedback-textarea:focus { border-color: rgba(95,139,255,0.7); background: rgba(255,255,255,0.03); }
+
+.feedback-submit {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f1f1 100%);
+  color: #333;
+  border-radius: 9999px;
+  height: 44px;
+  padding: 0 22px;
+  font-weight: 600;
+  box-shadow: 0 18px 30px rgba(95,66,255,0.12), -6px 6px 18px rgba(120,60,220,0.08) inset;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.feedback-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(95,66,255,0.18), -6px 6px 18px rgba(120,60,220,0.08) inset;
+}
+
+.feedback-submit:disabled { 
+  opacity: 0.4; 
+  cursor: not-allowed; 
+}
+
+.feedback-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.feedback-success-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 12px;
+  color: #22c55e;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+.feedback-error-message {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 8px;
+}
+
+/* Desktop view for feedback - show centered content */
+@media (min-width: 769px) {
+  .feedback-page-wrapper {
+    /* Same background as privacy policy page (login-hero) */
+    min-height: 100vh;
+    width: 100%;
+    background: 
+      radial-gradient(circle at 50% -20%, rgba(6,49,142,0.95) 0%, rgba(6,49,142,0.7) 15%, rgba(6,49,142,0.35) 45%, rgba(6,49,142,0.05) 65%, transparent 80%),
+      linear-gradient(165deg, 
+        rgba(10, 12, 20, 1) 0%, 
+        rgba(15, 10, 25, 1) 25%,
+        rgba(20, 15, 30, 1) 45%,
+        rgba(12, 8, 18, 1) 70%,
+        rgba(5, 5, 8, 1) 100%
+      );
+    padding-top: 100px;
+  }
+
+  .feedback-page-header {
+    display: none; /* Hide mobile header on desktop */
+  }
+
+  .feedback-page-content {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 60px;
+  }
+
+  .desktop-feedback-title {
+    display: block !important;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .feedback-panel {
+    background: transparent;
+    border: 2px solid rgba(51, 102, 204, 0.6);
+    border-radius: 14px;
+    padding: 0;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .feedback-textarea {
+    min-height: 240px;
+    font-size: 15px;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .feedback-textarea:focus {
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+
+  .feedback-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .feedback-submit {
+    height: 48px;
+    font-size: 16px;
+    padding: 0 48px;
+    background: #ffffff;
+    color: #333;
+    border-radius: 34px;
+    font-weight: 600;
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .feedback-success-banner,
+  .feedback-error-message {
+    max-width: 900px;
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+/* ------------------------------------------ */
+/* DELETE ACCOUNT PAGE STYLES */
+/* ------------------------------------------ */
+
+.delete-account-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.delete-account-content {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.delete-account-title {
+  font-size: 40px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  font-family: var(--font-roboto-serif);
+  text-align: left;
+  letter-spacing: -0.5px;
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.delete-account-title::after {
+  content: "";
+  display: block;
+  width: 100%;
+  max-width: 5920px;
+  height: 3px;
+  margin-top: 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  opacity: 1;
+}
+
+.delete-account-warning-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: 0%;
+  margin: 0 0 48px 0;
+  text-align: left;
+}
+
+.delete-account-form {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.delete-account-section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 250;
+  line-height: 150%;
+  letter-spacing: 0%;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 24px 0;
+  text-align: left;
+}
+
+.delete-account-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.delete-account-reason-option {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-account-reason-option:hover {
+  background: transparent;
+}
+
+.delete-account-radio {
+  width: 20px;
+  height: 20px;
+  margin-right: 16px;
+  cursor: pointer;
+  accent-color: #5f8bff;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  position: relative;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.delete-account-radio:checked {
+  border-color: #5f8bff;
+  background: #5f8bff;
+}
+
+.delete-account-radio:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+
+.delete-account-reason-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: 0%;
+  text-align: left;
+}
+
+.delete-account-custom-reason {
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
+.delete-account-textarea {
+  width: 100%;
+  height: 72px;
+  padding: 12px 18px;
+  background: rgba(60, 80, 120, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 150%;
+  letter-spacing: 0%;
+  transition: all 0.2s;
+  outline: none;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.delete-account-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.delete-account-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(70, 90, 130, 0.3);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.15),
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.delete-account-error {
+  padding: 12px 16px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 14px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.delete-account-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 40px;
+}
+
+.delete-account-btn {
+  padding: 16px 56px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  border: none;
+  border-radius: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.35), 0 0 40px rgba(239, 68, 68, 0.2);
+  min-width: auto;
+  letter-spacing: 0.2px;
+}
+
+.delete-account-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(239, 68, 68, 0.45), 0 0 50px rgba(239, 68, 68, 0.25);
+}
+
+.delete-account-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .delete-account-container {
+    padding: 40px 24px;
+  }
+
+  .delete-account-title {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .delete-account-warning-text {
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .delete-account-section-title {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .delete-account-reason-option {
+    padding: 14px 0;
+  }
+
+  .delete-account-reason-text {
+    font-size: 15px;
+  }
+
+  .delete-account-textarea {
+    font-size: 15px;
+    padding: 14px 16px;
+  }
+
+  .delete-account-actions {
+    justify-content: stretch;
+  }
+
+  .delete-account-btn {
+    width: 100%;
+    padding: 16px 24px;
+  }
+}
+
+/* reduce inner panel width on small screens */
+@media (max-width: 768px) {
+  .login-hero .feedback-center {
+    display: none;
+  }
+
+  .desktop-feedback-title {
+    display: none !important;
+  }
+
+  .feedback-panel { 
+    padding: 16px; 
+  }
+  
+  .feedback-textarea { 
+    min-height: 180px; 
+    padding: 16px; 
+    /* Keep at least 16px on mobile to avoid iOS Safari auto-zoom when focusing */
+    font-size: 16px;
+  }
+
+  .feedback-page-title {
+    font-size: 24px;
+  }
+
+  /* Mobile: center the header title and keep the back button at the left */
+  .feedback-page-header {
+    justify-content: center;
+    position: relative;
+    padding: 16px 12px;
+  }
+
+  .feedback-back-btn {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .feedback-page-title {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  /* match login-hero mobile tweak: avoid fixed background attachment on small screens */
+  .feedback-page-wrapper {
+    background-attachment: scroll;
+    padding: 2rem 0;
+  }
+}
+
+/* center helper for feedback content beneath fixed navbar */
+.feedback-center {
+  display: flex;
+  justify-content: center;
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 640px) {
+  .feedback-center { padding-top: 90px; }
+}
+
+/* ------------------------------------------ */
+/* POLICY PAGES (PRIVACY & TERMS) STYLES      */
+/* ------------------------------------------ */
+
+.policy-page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #3366cc 0%, #1a1f36 100%);
+  padding: 0;
+}
+
+.policy-page-header {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+.policy-back-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.policy-back-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.policy-page-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.policy-page-content {
+  padding: 20px 24px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.policy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.policy-intro {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.policy-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.7;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .policy-page-title {
+    font-size: 24px;
+  }
+
+  .policy-intro {
+    font-size: 17px;
+  }
+
+  .policy-text {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-page-header {
+    padding: 16px 20px;
+  }
+
+  .policy-page-content {
+    padding: 16px 20px 32px;
+  }
+
+  .policy-section {
+    gap: 20px;
+  }
+
+  .policy-page-title {
+    font-size: 22px;
+  }
+
+  .policy-intro {
+    font-size: 16px;
+  }
+
+  .policy-text {
+    font-size: 14px;
+  }
+}
+
+
+
+/* Utility: hide scrollbar on a specific element while preserving scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  background: transparent;
+}
+.scrollbar-hide::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* Figma: Date.n styles */
+.date-n {
+  margin: 0 auto;
+  width: 750px;
+  height: 30px;
+
+  /* Desktop/Regular/X-Small */
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 14px; /* identical to box height */
+
+  color: rgba(255, 255, 255, 0.6);
+
+  /* Inside auto layout (kept for parity with Figma spec) */
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+}
+
+/* Card glass / inner-grow effect
+   - Use .card-glass on the inner card container and add .group on the wrapper
+   - On hover the pseudo element creates an inset glow and subtle inner lift
+*/
+.card-glass {
+  position: relative;
+  overflow: hidden; /* keeps inner glow contained */
+  transition: box-shadow 300ms ease, border-color 300ms ease, transform 300ms ease;
+  /* match Figma layout: rounded radius, padding and width */
+  border-radius: 30px;
+  padding: 20px; /* Figma padding */
+  max-width: 640px; /* fill (640px) */
+  margin: 0 auto;
+  /* inner shadows per Figma: two inner shadows with white at 25%; no outer dark drop shadow */
+  box-shadow: inset 0 4px 6px rgba(255,255,255,0.25), inset 0 -2px 6px rgba(255,255,255,0.25);
+}
+.card-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* start with no inner glow */
+  box-shadow: inset 0 0 0 rgba(6,49,142,0);
+  opacity: 0;
+  transition: box-shadow 300ms ease, opacity 300ms ease;
+}
+/* When parent group is hovered, show inner glow and slightly brighten border */
+.group:hover .card-glass::before {
+  box-shadow: inset 0 30px 60px rgba(6,49,142,0.12), inset 0 -10px 30px rgba(0,0,0,0.25);
+  opacity: 1;
+}
+.group:hover .card-glass {
+  transform: scale(1.007); /* tiny inner grow */
+  /* keep only subtle border brightening on hover; no outer drop shadow */
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* subtle glass sheen at the top of the card */
+.card-glass::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01) 40%, transparent 80%);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  filter: blur(6px);
+  transition: opacity 300ms ease, transform 300ms ease;
+  mix-blend-mode: screen;
+}
+.group:hover .card-glass::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Modifier to make a card-glass span the full available width
+   Use this when the card should not be constrained by the default
+   max-width used for single-column preview cards. */
+
+.card-glass--wide {
+  max-width: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Hero date styling: glassy/gradient text with soft outer glow and subtle background halo
+   Matches Figma spec in the screenshot: bold display face, gradient text fill, soft blurred halo
+   and a styled ordinal (sup). Use `className="hero-date"` on the large date heading. */
+.hero-date {
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800; /* Figma: 800 */
+  font-size: 54px; /* Figma: 54px */
+  line-height: 1; /* Figma: 100% */
+  letter-spacing: 0px; /* Figma: 0px */
+  text-align: center;
+
+  /* gradient fill clipped to text */
+  /* Figma shows a white linear gradient (top ~60% -> bottom ~30%) */
+  background: linear-gradient(50deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.511) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+
+  /* subtle outer/blurred glow + shadow for depth */
+  /* subtle dark drop shadow plus a faint cool rim to match the design */
+  text-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 12px rgba(100,120,255,0.08);
+  filter: drop-shadow(0 6px 22px rgba(6,49,142,0.12));
+}
+
+.hero-date::before {
+  /* faint halo behind the date to emulate the soft vignette in the design */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%);
+  width: 224px; /* match Figma selection width */
+  height: 54px; /* match design height to create a pill halo behind text */
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, rgba(100,120,255,0.08) 0%, rgba(100,120,255,0.03) 30%, transparent 60%);
+  filter: blur(14px) saturate(120%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-date__ord {
+  display: inline-block;
+  margin-left: 0; /* no extra gap; contiguous with number per Figma */
+  font-size: 1em; /* same size as parent */
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: baseline;
+
+  /* inherit the exact same gradient so it visually matches */
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  /* keep ordinal subtle with a small shadow to match the parent */
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Mobile-specific adjustments: make the hero date smaller and reduce halo so it fits nicely
+   in the scrolling content area without consuming too much vertical space. This only
+   applies on narrow viewports so desktop appearance remains unchanged. */
+@media (max-width: 768px) {
+  .hero-date {
+    font-size: 34px;
+  }
+  .hero-date::before {
+    width: 160px;
+    height: 36px;
+    border-radius: 14px;
+    filter: blur(10px) saturate(110%);
+  }
+  .hero-date__ord {
+    font-size: 0.95em;
+  }
+  /* Slightly reduce spacing for the hero container used in page header */
+  .login-hero {
+    padding-top: 1.25rem; /* keep some breathing room but smaller on mobile */
+  }
+}
+
+/* Stacked hero date style for mobile (Figma spec: Plus Jakarta Sans, 700, 74px, 100% line height) */
+@media (max-width: 768px) {
+  .hero-date--stacked {
+    display: inline-block;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 74px;
+    line-height: 1; /* 100% per Figma */
+    letter-spacing: 0px;
+    /* gradient fill clipped to text (60% -> 30% white stops per Figma) */
+    background: linear-gradient(50deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.657) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+    z-index: 2;
+    -webkit-text-stroke: 0px transparent;
+    filter: drop-shadow(0 8px 26px rgba(6,49,142,0.14));
+  }
+
+  .hero-date--stacked .hero-month,
+  .hero-date--stacked .hero-day {
+    display: block;
+  }
+
+  .hero-date--stacked::before {
+    /* larger halo matching stacked layout */
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -52%);
+    width: 220px;
+    height: 148px;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at center, rgba(100,120,255,0.08) 0%, rgba(100,120,255,0.03) 30%, transparent 60%);
+    filter: blur(18px) saturate(120%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* fine-tune small ordinal appearance */
+  .hero-date--stacked .hero-day {
+    margin-top: -6px; /* bring the lines slightly closer as Figma shows tight stacking */
+  }
+}
+
+/* Figma heading style used for section headings (Medium / Heading 2) */
+.figma-heading {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 640; /* Figma: 600 */
+  font-size: 20px; /* Figma: 20px */
+  line-height: 24px; /* 120% */
+  letter-spacing: 0%;
+  /* subtle white gradient clipped to text to match Figma samples */
+  /* Use the two-stop white opacity from the Figma spec (46% and 56% alpha) */
+  background: linear-gradient(180deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.56) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+  display: inline-block;
+  /* subtle soft halo/glow to emulate the 'grass' effect in Figma */
+  text-shadow: 0 6px 18px rgba(6,49,142,0.08), 0 2px 6px rgba(0,0,0,0.45);
+}
+
+/* faint blurred halo behind headings to create the soft 'grass' glow */
+.figma-heading::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -45%);
+  width: 260px; /* slightly wider halo for better coverage */
+  height: 34px; /* match 120% line-height feel */
+  border-radius: 18px;
+  /* bluish soft halo matching Figma; slightly stronger then before but still subtle */
+  background: radial-gradient(ellipse at center, rgba(100,120,255,0.10) 0%, rgba(100,120,255,0.03) 30%, transparent 60%);
+  filter: blur(14px) saturate(120%);
+  z-index: -1; /* place behind the text */
+  pointer-events: none;
+  opacity: 0.85;
+}
+/* Paragraph / body text style from Figma (Regular / Body) */
+.figma-desc {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500; /* Figma: 500 */
+  font-size: 16px; /* Figma: 16px */
+  line-height: 150%; /* Figma: 150% */
+  letter-spacing: 0%;
+  color: #FFFFFF; /* Figma: white */
+  margin: 0 0 15px 0; /* paragraph spacing 15px */
+}
+
+/* Lists inside figma-desc should have slightly smaller vertical spacing per Figma */
+.figma-desc ul,
+.figma-desc ol {
+  margin: 0 0 15px 24px; /* preserve paragraph spacing and add left padding for bullets */
+}
+
+/* Main title style for task details (Figma: Plus Jakarta Sans, 32px, 600, 150% line-height) */
+.figma-main-heading {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: #FFFFFF;
+  margin: 0 0 12px 0;
+}
+.figma-desc ul li,
+.figma-desc ol li {
+  margin-bottom: 12px; /* list spacing */
+}
+
+/* faint dotted vertical accent to the right of headings (matches Figma divider accent) */
+/* Dotted vertical accent removed per design preference. If you want a different decorative accent
+   (solid divider, SVG icon, or smaller dotted column), I can add an alternative here. */
+
+/* Small pill/chip used inside task cards (project, status, assignee, date-range) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* Figma: gap 6px */
+  padding: 8px 14px; /* Figma: top/bottom 8px, left/right 14px */
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.07); /* Figma: #FFFFFF 7% */
+  border: 1px solid rgba(255,255,255,0.3); /* Figma: #FFFFFF 30% */
+  color: rgba(255,255,255,0.92);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip--ghost {
+  background: transparent;
+  border-color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.92);
+}
+.chip__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.9);
+}
+.chip__label { display: inline-block; }
+
+/* Larger pill variant matching Figma spec (height ~43px, padding top/bottom 12px) */
+.chip--large {
+  padding: 12px 14px; /* top/bottom 12px, left/right 14px */
+  height: 43px;
+  font-size: 15px;
+  background: rgba(255,255,255,0.08); /* #FFFFFF 8% */
+  border: 1px solid rgba(255,255,255,0.14); /* #FFFFFF 14% */
+}
+.chip--large .chip__icon { width: 18px; height: 18px; }
+
+/* ------------------------------------------ */
+/* PROCESSING POPUP OVERLAY & ANIMATION      */
+/* ------------------------------------------ */
+
+.processing-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Same background as main page */
+  background: 
+    radial-gradient(circle at 50% -20%, rgba(6,49,142,0.95) 0%, rgba(6,49,142,0.7) 15%, rgba(6,49,142,0.35) 45%, rgba(6,49,142,0.05) 65%, transparent 80%),
+    linear-gradient(165deg, 
+      rgba(10, 12, 20, 1) 0%, 
+      rgba(15, 10, 25, 1) 25%,
+      rgba(20, 15, 30, 1) 45%,
+      rgba(12, 8, 18, 1) 70%,
+      rgba(5, 5, 8, 1) 100%
+    );
+  
+  background-blend-mode: screen, normal;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Small centered processing card */
+.processing-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px) saturate(120%);
+  border-radius: 14px;
+  padding: 20px 28px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  max-width: 420px;
+  width: min(92%, 420px);
+}
+.processing-card-inner { text-align: center; }
+.processing-card-title {
+  font-family: var(--font-roboto-serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 12px;
+}
+.processing-card-sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 10px; }
+.processing-card-bar-wrap { height: 6px; background: rgba(255,255,255,0.06); border-radius: 6px; overflow: hidden; margin: 8px 0 6px; }
+.processing-card-bar { height: 100%; background: linear-gradient(90deg,#6ea8ff,#7cc0ff); width: 6%; border-radius: 6px; transition: width 260ms ease; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ------------------------------------------ */
+/* MOBILE MENU OVERLAY STYLES                 */
+/* ------------------------------------------ */
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  background: linear-gradient(180deg, #3366cc 0%, #1a1f36 100%);
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 24px;
+}
+
+.mobile-menu-close {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mobile-menu-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mobile-menu-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.mobile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.mobile-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+}
+
+.mobile-menu-item svg {
+  flex-shrink: 0;
+}
+
+.mobile-menu-item--logout {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #ff6b6b;
+  margin-top: 20px;
+}
+
+.mobile-menu-item--logout:hover {
+  background: rgba(220, 38, 38, 0.15);
+}
+
+/* Mobile highlight for subscription */
+.mobile-menu-item--highlight {
+  color: #f6b93b;
+  font-weight: 600;
+}
+
+.mobile-menu-item--highlight svg {
+  color: #f6b93b;
+}
+
+.mobile-menu-footer {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-menu-version {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+.mobile-menu-brand {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Only show mobile menu on small screens */
+@media (min-width: 769px) {
+  .mobile-menu-overlay {
+    display: none;
+  }
+}
+
+/* ------------------------------------------ */
+/* MOBILE RESPONSIVE ADJUSTMENTS              */
+/* ------------------------------------------ */
+
+@media (max-width: 768px) {
+  /* Top bar adjustments for mobile */
+  .top-bar {
+    top: 12px;
+  }
+
+  .top-bar__inner {
+    width: calc(100% - 24px);
+    padding: 8px 14px;
+    border-radius: 24px;
+  }
+
+  .top-bar__logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .top-bar__logo--center {
+    width: 30px;
+    height: 30px;
+  }
+
+  .top-bar__back-btn,
+  .top-bar__menu-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Hide desktop dropdown on mobile */
+  .top-dropdown {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar__inner {
+    padding: 6px 12px;
+  }
+}
+
+/* ------------------------------------------ */
+/* MOBILE SIGN-IN PAGE STYLES                */
+/* ------------------------------------------ */
+
+.mobile-signin-page {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(180deg, 
+    #5B5FC7 0%, 
+    #4B4FB7 20%,
+    #3B3F97 50%,
+    #2B2F77 80%,
+    #1B1F47 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px;
+  padding-top: 80px;
+  flex-direction: column;
+}
+
+.mobile-signin-container {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.mobile-signin-logo {
+  margin-bottom: 20px;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-signin-header {
+  text-align: center;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mobile-signin-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.mobile-signin-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mobile-signin-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-form-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 4px;
+}
+
+.mobile-form-input {
+  width: 100%;
+  padding: 20px 24px;
+  background: rgba(30, 30, 50, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 400;
+  color: #FFFFFF;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.mobile-form-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.mobile-form-input:focus {
+  background: rgba(40, 40, 60, 0.7);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 4px rgba(91, 95, 199, 0.2);
+}
+
+.mobile-form-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mobile-submit-button {
+  width: 100%;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #5B69F8 0%, #4758E8 100%);
+  border: none;
+  border-radius: 9999px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(91, 105, 248, 0.4);
+  margin-top: 16px;
+}
+
+.mobile-submit-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6B79FF 0%, #5768F8 100%);
+  box-shadow: 0 12px 32px rgba(91, 105, 248, 0.5);
+  transform: translateY(-2px);
+}
+
+.mobile-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(91, 105, 248, 0.3);
+}
+
+.mobile-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.mobile-otp-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.mobile-otp-input {
+  width: 56px;
+  height: 64px;
+  background: rgba(30, 30, 50, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  font-size: 32px;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.mobile-otp-input:focus {
+  background: rgba(40, 40, 60, 0.7);
+  border-color: rgba(91, 95, 199, 0.6);
+  box-shadow: 0 0 0 4px rgba(91, 95, 199, 0.2);
+}
+
+.mobile-otp-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mobile-resend-button {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.mobile-resend-link {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.mobile-resend-button:hover:not(:disabled) .mobile-resend-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.mobile-resend-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mobile-error-message {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  color: #FCA5A5;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.mobile-dev-otp {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  text-align: center;
+}
+
+.mobile-dev-otp-code {
+  color: #60A5FA;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+/* Smaller mobile screens - adjust OTP inputs */
+@media (max-width: 380px) {
+  .mobile-otp-input {
+    width: 48px;
+    height: 56px;
+    font-size: 28px;
+  }
+  
+  .mobile-otp-container {
+    gap: 6px;
+  }
+}
+
+/* Tablet and Desktop - hide mobile signin styles */
+@media (min-width: 768px) {
+  .mobile-signin-page {
+    padding: 60px 40px;
+  }
+  
+  .mobile-signin-container {
+    max-width: 480px;
+  }
+  
+  .mobile-otp-input {
+    width: 64px;
+    height: 72px;
+  }
+  
+  .mobile-otp-container {
+    gap: 10px;
+  }
+}
+
+/* ------------------------------------------ */
+/* PRIVACY POLICY & TERMS MOBILE RESPONSIVE STYLES */
+/* ------------------------------------------ */
+
+/* Better mobile responsiveness for privacy policy and terms pages */
+@media (max-width: 768px) {
+  /* Privacy policy and terms specific containers */
+  .privacy-content-container,
+  .terms-content-container {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 5vw !important;
+    margin: 0 !important;
+  }
+
+  /* Privacy policy and terms text with better mobile typography */
+  .privacy-text,
+  .terms-text {
+    font-size: clamp(16px, 4.5vw, 18px) !important;
+    line-height: 1.6 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Consistent paragraph spacing on mobile */
+  .privacy-text p,
+  .terms-text p {
+    margin-bottom: clamp(16px, 4vw, 20px) !important;
+  }
+
+  /* Mobile header adjustments for privacy policy and terms */
+  .login-hero .privacy-content-container,
+  .login-hero .terms-content-container {
+    transform: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+}
+
+/* Specific breakpoints for different phone sizes */
+@media (max-width: 430px) {
+  /* iPhone 14 Pro Max and similar large phones */
+  .privacy-content-container,
+  .terms-content-container {
+    padding: 0 4vw !important;
+  }
+  
+  .privacy-text,
+  .terms-text {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  /* iPhone 14 Pro and similar medium phones */
+  .privacy-content-container,
+  .terms-content-container {
+    padding: 0 4vw !important;
+  }
+  
+  .privacy-text,
+  .terms-text {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+@media (max-width: 375px) {
+  /* iPhone SE and smaller phones */
+  .privacy-content-container,
+  .terms-content-container {
+    padding: 0 3.5vw !important;
+  }
+  
+  .privacy-text,
+  .terms-text {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* Ensure back button positioning is consistent */
+@media (max-width: 768px) {
+  .page-back-btn {
+    left: -10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 40px !important;
+    height: 40px !important;
+    position: absolute !important;
+  }
+}
+
+
+
+
+
+
+
+
+

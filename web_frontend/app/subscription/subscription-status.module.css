@@ -1,0 +1,567 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* mobile header height used to calculate content offset on small screens */
+  --mobile-header-height: 64px;
+  /* navbar height to prevent content overlap on web */
+  --navbar-height: 80px;
+  /* dark base background; yellow glow is provided by ::before */
+  background: linear-gradient(180deg, #000000 0%, #0f0f0f 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  box-shadow: 
+    inset 0 150px 250px rgba(246,185,59,0.06),
+    inset 0 -180px 280px rgba(0, 0, 0, 0.75),
+    inset 100px 0 200px rgba(246,185,59,0.03),
+    inset -100px 0 200px rgba(246,185,59,0.03);
+  color: #fff;
+  padding: calc(var(--navbar-height) + 48px) 24px 48px 24px;
+  box-sizing: border-box;
+  /* hide decorative overflow (large glow) so it doesn't create horizontal scroll */
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* hide visible scrollbar but keep scroll functionality */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Hide webkit scrollbars while preserving scroll behavior */
+.container::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.container::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* Back button for mobile */
+.backBtn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease;
+}
+
+.backBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile header */
+.mobileHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--mobile-header-height);
+  padding: 0 16px;
+  background: transparent;
+  z-index: 5;
+}
+
+.mobileHeaderTitle {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-align: center;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Large yellow circular glow */
+.container::before {
+  content: "";
+  position: absolute;
+  /* enlarged yellow glow circle */
+  width: 1800px;
+  height: 1800px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -1000px;
+  border-radius: 90%;
+  /* layered radial gradients for depth */
+  background:
+    radial-gradient(circle at 48% 44%, rgba(246,185,59,0.98) 0%, rgba(246,185,59,0.94) 14%, rgba(246,185,59,0.64) 34%, rgba(246,185,59,0.28) 58%, rgba(246,185,59,0.0) 80%),
+    radial-gradient(circle at 52% 48%, rgba(246,150,30,0.28) 0%, rgba(246,150,30,0.14) 28%, transparent 60%);
+  filter: blur(72px) saturate(140%);
+  opacity: 0.98;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.inner {
+  max-width: 680px;
+  width: 100%;
+  text-align: left;
+  color: white;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0 0 40px 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 80px 0;
+  text-align: left;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+}
+
+.checkmark {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0 0 60px 0;
+  max-width: 100%;
+}
+
+.detailCard {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(139, 107, 46, 0.4);
+  border-radius: 16px;
+  padding: 24px 20px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+  text-align: left;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.detailCard:hover {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(139, 107, 46, 0.7);
+  transform: translateY(-2px);
+}
+
+.detailLabel {
+  /* Figma: Text Heading (Plan / Status / Start Date etc.)
+     Plus Jakarta Sans, ExtraBold, 18px, 135% line-height, white
+     Constrain width/height to match design and prevent wrapping */
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  font-weight: 800; /* ExtraBold */
+  line-height: 135%;
+  letter-spacing: 0;
+  color: #FFFFFF;
+  margin: 0 0 12px 0;
+  text-transform: capitalize;
+  /* Allow longer labels (e.g. "Renewal Date") to show fully.
+     Use a max-width and normal wrapping instead of forcing a single line. */
+  width: auto;
+  max-width: 220px;
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.detailValue {
+  /* Figma: Value text under the heading
+     Plus Jakarta Sans, SemiBold (600), 16px, 150% line-height,
+     80% white, constrained size per design with overflow handling */
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600; /* SemiBold */
+  line-height: 150%;
+  color: rgba(255, 255, 255, 0.8);
+  width: 140px;
+  height: 24px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 32px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding-top: 0;
+}
+
+.footerLinks a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+  font-weight: 400;
+}
+
+.footerLinks a:hover {
+  color: white;
+}
+
+/* Tablet and smaller desktop responsiveness */
+@media (max-width: 1200px) {
+  .container {
+    padding: calc(var(--navbar-height) + 40px) 32px 40px 32px;
+    /* on smaller viewports avoid fixed attachment which can cause extra scrollbars */
+    background-attachment: scroll;
+  }
+
+  .inner {
+    max-width: 600px;
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .container::before {
+    width: 1400px;
+    height: 1400px;
+    top: -820px;
+    filter: blur(56px) saturate(120%);
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 968px) {
+  .container {
+    padding: calc(var(--navbar-height) + 32px) 24px 32px 24px;
+  }
+
+  .inner {
+    max-width: 560px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    margin-bottom: 32px;
+  }
+
+  .features {
+    margin-bottom: 48px;
+  }
+
+  .detailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  
+  .container::before {
+    width: 1100px;
+    height: 1100px;
+    top: -680px;
+    filter: blur(44px) saturate(110%);
+    opacity: 0.9;
+  }
+}
+
+/* Mobile styles - hide navbar, show mobile header */
+@media (max-width: 768px) {
+  .backBtn {
+    display: flex;
+  }
+
+  .mobileHeader {
+    display: flex;
+  }
+
+  .container {
+    padding: calc(var(--mobile-header-height) + 24px) 16px 24px 16px;
+    align-items: flex-start;
+  }
+
+  .container::before {
+    width: 1100px;
+    height: 1100px;
+    top: -680px;
+    filter: blur(44px) saturate(110%);
+    opacity: 0.9;
+  }
+
+  .inner {
+    padding: 0 8px;
+    max-width: 100%;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .features {
+    margin-bottom: 40px;
+    text-align: left;
+  }
+
+  .features li {
+    font-size: 0.95rem;
+    padding: 6px 0;
+    text-align: left;
+  }
+
+  .detailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .detailCard {
+    padding: 20px 16px;
+    border-radius: 12px;
+    text-align: left;
+    min-height: 90px;
+  }
+
+  .detailLabel {
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  /* Figma: heading inside cards (Plan / Start Date / Renewal Date) */
+  .detailsGrid > .detailCard .detailLabel {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800; /* ExtraBold */
+    font-size: 18px; /* matches Figma spec */
+    line-height: 135%;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+
+  .detailsGrid > .detailCard .detailValue {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 600; /* SemiBold per Figma */
+    font-size: 16px;
+    line-height: 150%;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: left;
+    width: 100%;
+  }
+
+  /* Make Start Date and Renewal Date span full width and look like the mobile design
+     (only applies on mobile, keeps desktop/tablet unchanged). We rely on document
+     order where Start Date and Renewal Date are the 3rd and 4th cards. */
+  .detailsGrid > .detailCard:nth-child(3),
+  .detailsGrid > .detailCard:nth-child(4) {
+    grid-column: 1 / -1;
+    border-radius: 14px;
+    padding: 18px 18px;
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: left;
+  }
+
+  .detailsGrid > .detailCard:nth-child(3) .detailLabel,
+  .detailsGrid > .detailCard:nth-child(4) .detailLabel {
+    /* Match Figma heading for the label inside Start/Renewal cards */
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 135%;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+    color: #FFFFFF;
+    text-align: left;
+    width: 100%;
+  }
+
+  .detailsGrid > .detailCard:nth-child(3) .detailValue,
+  .detailsGrid > .detailCard:nth-child(4) .detailValue {
+    /* Ensure Start/Renewal values match Figma (SemiBold / 16px / 150% / 80% white) */
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: left;
+    width: 100%;
+  }
+
+  .footerLinks {
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 8px;
+    text-align: left;
+  }
+
+  .footerLinks a {
+    font-size: 0.875rem;
+  }
+}
+
+/* Very small mobile devices */
+@media (max-width: 480px) {
+  .backBtn {
+    display: flex;
+    top: 16px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobileHeader {
+    display: flex;
+  }
+
+  .mobileHeaderTitle {
+    font-size: 1.125rem;
+  }
+
+  .container {
+    padding: calc(var(--mobile-header-height) + 20px) 16px 20px 16px;
+  }
+
+  .inner {
+    padding: 0 4px;
+    margin-top: 0;
+    text-align: left;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .features {
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  .features li {
+    font-size: 0.875rem;
+    gap: 10px;
+    padding: 5px 0;
+    text-align: left;
+  }
+
+  .checkmark {
+    font-size: 1.2rem;
+  }
+
+  .detailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .detailCard {
+    padding: 18px 14px;
+    border-radius: 10px;
+    text-align: left;
+    min-height: 85px;
+  }
+
+  .detailLabel {
+    font-size: 0.7rem;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  /* Very small devices: keep Figma typography but reduce if needed later */
+  .detailsGrid > .detailCard .detailLabel {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 135%;
+    letter-spacing: 0;
+    color: #FFFFFF;
+  }
+
+  .detailsGrid > .detailCard .detailValue {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 150%;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: left;
+    width: 100%;
+  }
+
+  .footerLinks {
+    width: 100%;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 0 8px;
+    text-align: left;
+  }
+
+  .footerLinks a {
+    font-size: 0.8rem;
+  }
+}
+
+/* Larger screens - expand content area for desktop/ultrawide */
+@media (min-width: 1400px) {
+  .inner {
+    max-width: 1100px;
+  }
+
+  .title {
+    font-size: 4rem;
+  }
+
+  .detailsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1200px) and (prefers-reduced-motion: reduce) {
+  /* keep simpler presentation for users who prefer reduced motion */
+  .detailCard {
+    transition: none;
+  }
+}

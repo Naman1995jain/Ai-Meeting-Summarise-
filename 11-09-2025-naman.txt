@@ -1,0 +1,109 @@
+project_root/
+├── app/
+│   ├── __init__.py
+│   ├── main.py                  # FastAPI app initialization
+│   ├── config.py                # Configuration settings
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── routes/
+│   │   │   ├── __init__.py
+│   │   │   ├── audio.py         # Audio processing endpoints
+│   │   │   ├── tasks.py         # Task management endpoints
+│   │   │   ├── projects.py      # Project management endpoints
+│   │   │   └── summarize.py     # Meeting summarization endpoints
+│   │   └── models/
+│   │       ├── __init__.py
+│   │       └── schemas.py       # Pydantic models
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── audio_processor.py   # Audio processing logic
+│   │   ├── ai_service.py        # AI model interaction (Gemini)
+│   │   ├── storage.py           # CSV file handling
+│   │   └── summarizer.py        # T5 model summarization logic
+│   └── utils/
+│       ├── __init__.py
+│       └── helpers.py           # Utility functions
+├── data/                        # Directory for CSV storage
+├── models/                      # Directory for ML models
+│   └── flan-t5-base/            # T5 model files
+├── logs/                        # Directory for log files
+├── .env                         # Environment variables
+├── requirements.txt             # Dependencies
+└── run.py                       # Entry point
+
+
+## How to start init_db.py
+ 
+-> If you want to use MySQL, you need to install and start the MySQL server:
+
+brew install mysql 
+brew install pymysql
+
+-> Start sql service  : 
+
+brew services start mysql
+
+-> Check the status of MySQL service:
+
+brew services list | grep mysql
+
+-> start fail2ban service and install it also
+
+brew install fail2ban
+
+brew services start fail2ban
+
+-> try to connect to MySQL directly to see if it's running:
+
+mysql -u root -p
+
+-> Let also check if we need to create the database. Let me try a different approach and check if we can establish a connection. First, let me check the MySQL service status more clearly:
+
+ps aux | grep mysql
+
+
+-> We need lower version of numpy 
+
+pip install 'numpy<2' 
+
+-> if any libarary is not install then use this method 
+
+- - example - -  brew install pydantic[email]
+
+
+
+### in .env use DB_PORT=8889 port for databse otherwise it give error or give internal server error 
+### DB_PASSWORD=root also make sure the DB_PASSWORD use root 
+
+### In backend app/api/routes/audio.py 
+
+    valid_extensions = {".mp3", ".wav", ".webm", ".aac", ".m4a", ".flac", ".ogg", ".flac"}
+
+-> this is for universal audio formats 
+
+### In run.py if we change  host="0.0.0.0" it not work for frontend we need to give  host="127.0.0.1", also give reload=True which reload server when we change anything 
+
+### In main.py 
+
+@app.get('/')
+    async def root():
+        return {"message": "Welcome to DOT APP API"}
+
+-> i return message when it run server it show message , if you remove this it give 400 error or it give not found on local host web 
+-> its work. well. also you can see on 
+
+       http://127.0.0.1:8000/docs
+
+### i add some library on requirements.txt like 
+
+-> pydantic[email]
+-> ffmpeg
+-> mysql
+-> sqlalchemy
+
+### in froentend i add some components pages like login page also its auth 
+
+-> also install libarary of auth and other 
+
+
+
